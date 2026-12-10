@@ -1,0 +1,1567 @@
+{
+ "night": "N11_concurrency_burst",
+ "description": "30 events of one night fired at once (shuffled, with concurrent duplicates): funds must run out at exactly the right seq; hold capacity counted in seq order",
+ "path": "synthetic",
+ "lost_seqs": [],
+ "compiled": {
+  "B-1": [
+   {
+    "id": "R-HOLD",
+    "when": {
+     "fact": "event.amount",
+     "op": "gte",
+     "value": 4000
+    },
+    "then": {
+     "decision": "HOLD",
+     "reason": "MULE_ACTIVITY"
+    },
+    "stop": true
+   }
+  ]
+ },
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 1,
+    "type": "SESSION_START",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 3,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-1",
+       "customer_id": "C-1",
+       "balance": 50000
+      },
+      {
+       "account_id": "A-2",
+       "customer_id": "C-2",
+       "balance": 30000
+      },
+      {
+       "account_id": "A-3",
+       "customer_id": "C-3",
+       "balance": 0
+      }
+     ],
+     "rules": {
+      "version": "B-1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "R-HOLD",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is 4000 Taka or more, then hold it for the analysts as mule activity, and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 7,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "received_at": "2026-12-10T22:00:32+06:00",
+    "customer": {
+     "id": "C-2",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-2",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-0",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 21000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 21,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:01:40+06:00",
+    "received_at": "2026-12-10T22:01:42+06:00",
+    "customer": {
+     "id": "C-3",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-3",
+    "amount": 1000,
+    "source": "Acme Ltd"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 5000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 16,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:15+06:00",
+    "received_at": "2026-12-10T22:01:17+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-4",
+     "bank": "Eastern Bank",
+     "name": "Payee X-4",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 18000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 10,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:45+06:00",
+    "received_at": "2026-12-10T22:00:47+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-3",
+     "bank": "Eastern Bank",
+     "name": "Payee X-3",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 30000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 14,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:05+06:00",
+    "received_at": "2026-12-10T22:01:07+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 23000,
+    "facts": {}
+   },
+   "dup_of": 14,
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 22,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:45+06:00",
+    "received_at": "2026-12-10T22:01:47+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-0",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 6000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 29,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:02:20+06:00",
+    "received_at": "2026-12-10T22:02:22+06:00",
+    "customer": {
+     "id": "C-3",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-3",
+    "amount": 1000,
+    "source": "Acme Ltd"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 7000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 14,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:05+06:00",
+    "received_at": "2026-12-10T22:01:07+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 23000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 28,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:15+06:00",
+    "received_at": "2026-12-10T22:02:17+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 2000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 12,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:55+06:00",
+    "received_at": "2026-12-10T22:00:57+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-0",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 26000,
+    "facts": {}
+   },
+   "dup_of": 12,
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 2,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:05+06:00",
+    "received_at": "2026-12-10T22:00:07+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-0",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 47000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 11,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:50+06:00",
+    "received_at": "2026-12-10T22:00:52+06:00",
+    "customer": {
+     "id": "C-2",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-2",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-4",
+     "bank": "Eastern Bank",
+     "name": "Payee X-4",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 18000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 31,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:30+06:00",
+    "received_at": "2026-12-10T22:02:32+06:00",
+    "customer": {
+     "id": "C-2",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-2",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-4",
+     "bank": "Eastern Bank",
+     "name": "Payee X-4",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 2000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 12,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:55+06:00",
+    "received_at": "2026-12-10T22:00:57+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-0",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 26000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 17,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:01:20+06:00",
+    "received_at": "2026-12-10T22:01:22+06:00",
+    "customer": {
+     "id": "C-3",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-3",
+    "amount": 1000,
+    "source": "Acme Ltd"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 4000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 22,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:45+06:00",
+    "received_at": "2026-12-10T22:01:47+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-0",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 6000,
+    "facts": {}
+   },
+   "dup_of": 22,
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 27,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:10+06:00",
+    "received_at": "2026-12-10T22:02:12+06:00",
+    "customer": {
+     "id": "C-2",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-2",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-0",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 2000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 24,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:55+06:00",
+    "received_at": "2026-12-10T22:01:57+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 2000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 19,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:30+06:00",
+    "received_at": "2026-12-10T22:01:32+06:00",
+    "customer": {
+     "id": "C-2",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-2",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 9000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 23,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:50+06:00",
+    "received_at": "2026-12-10T22:01:52+06:00",
+    "customer": {
+     "id": "C-2",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-2",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 6000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 9,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:00:40+06:00",
+    "received_at": "2026-12-10T22:00:42+06:00",
+    "customer": {
+     "id": "C-3",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-3",
+    "amount": 1000,
+    "source": "Acme Ltd"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 2000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 26,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:05+06:00",
+    "received_at": "2026-12-10T22:02:07+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-4",
+     "bank": "Eastern Bank",
+     "name": "Payee X-4",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 2000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 25,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "customer": {
+     "id": "C-3",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-3",
+    "amount": 1000,
+    "source": "Acme Ltd"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 6000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 15,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:10+06:00",
+    "received_at": "2026-12-10T22:01:12+06:00",
+    "customer": {
+     "id": "C-2",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-2",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-3",
+     "bank": "Eastern Bank",
+     "name": "Payee X-3",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 14000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 4,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:15+06:00",
+    "received_at": "2026-12-10T22:00:17+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 5000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 42000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 30,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:02:25+06:00",
+    "received_at": "2026-12-10T22:02:27+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-3",
+     "bank": "Eastern Bank",
+     "name": "Payee X-3",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 2000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 6,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:25+06:00",
+    "received_at": "2026-12-10T22:00:27+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-4",
+     "bank": "Eastern Bank",
+     "name": "Payee X-4",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 38000,
+    "facts": {}
+   },
+   "dup_of": 6,
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 18,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:25+06:00",
+    "received_at": "2026-12-10T22:01:27+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 14000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 3,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "customer": {
+     "id": "C-2",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-2",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 26000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 20,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:01:35+06:00",
+    "received_at": "2026-12-10T22:01:37+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-3",
+     "bank": "Eastern Bank",
+     "name": "Payee X-3",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 11000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 13,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "customer": {
+     "id": "C-3",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-3",
+    "amount": 1000,
+    "source": "Acme Ltd"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 3000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 8,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:35+06:00",
+    "received_at": "2026-12-10T22:00:37+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 3000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 35000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 6,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:00:25+06:00",
+    "received_at": "2026-12-10T22:00:27+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 4000,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-4",
+     "bank": "Eastern Bank",
+     "name": "Payee X-4",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "R-HOLD"
+    ],
+    "actions": [],
+    "balance_after": 38000,
+    "facts": {}
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 5,
+    "type": "SALARY_CREDIT",
+    "ts": "2026-12-10T22:00:20+06:00",
+    "received_at": "2026-12-10T22:00:22+06:00",
+    "customer": {
+     "id": "C-3",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-3",
+    "amount": 1000,
+    "source": "Acme Ltd"
+   },
+   "wave": "burst",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 1000
+   },
+   "block": 1
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 32,
+    "type": "TRANSFER",
+    "ts": "2026-12-10T22:03:30+06:00",
+    "received_at": "2026-12-10T22:03:32+06:00",
+    "customer": {
+     "id": "C-1",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 900,
+     "last_active_days": 1
+    },
+    "account_id": "A-1",
+    "amount": 1,
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-900",
+     "bank": "Eastern Bank",
+     "name": "Payee X-900",
+     "first_seen": null
+    },
+    "memo": "rent"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 1999,
+    "facts": {}
+   }
+  },
+  {
+   "event": {
+    "session_id": "SYN-N11",
+    "seq": 33,
+    "type": "SESSION_END",
+    "ts": "2026-12-10T22:04:30+06:00",
+    "received_at": "2026-12-10T22:04:32+06:00"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

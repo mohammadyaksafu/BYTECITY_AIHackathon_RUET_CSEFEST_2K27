@@ -1,6 +1,0 @@
-# The optional LLM fallback for the rule compiler.
-#
-# The service runs the deterministic parser by default and needs nothing
-# else. Install this file only if you want the hybrid path: the parser
-# first, the model only where the parser could not link a fact.
-anthropic==2.17.0

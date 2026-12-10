@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: night-watch
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    # Keep ONE instance: every night's state lives in memory.
+    numInstances: 1
