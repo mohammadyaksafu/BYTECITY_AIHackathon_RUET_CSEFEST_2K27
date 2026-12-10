@@ -463,23 +463,26 @@ specification, and it is isolated to a single function.
 
 ```
 service/
-  main.py        the HTTP surface: /health and /decide
-  delivery.py    the ordering engine: duplicates, gaps, stale seqs
-  store.py       per-session state; one lock per night
-  validator.py   the envelope and the 400 codes of Section 8.4
-  pipeline.py    the seven steps of Section 10.2, in order
-  evaluator.py   the rule engine: priority, the stop flag, strict operators
-  features.py    the built-in facts and the f.* features
-  keywords.py    the keyword table of Section 2
-  verdicts.py    ANALYST_VERDICT, holds, the confirmed-fraud payees
-  timeutil.py    Dhaka hours and minute arithmetic
-  compiler/
-    parser.py    the deterministic parser: English -> compiled rules
-    lexicon.py   the desk's words
-    links.py     a phrase of the text -> a keyword of the table
-    facade.py    the three compiler strategies and the cache
-  run_tests.py   runs the eight suites, each in its own process
-  tests_*.py     the eight suites
+  app/
+    main.py        the HTTP surface: /health and /decide
+    delivery.py    the ordering engine: duplicates, gaps, stale seqs
+    store.py       per-session state; one lock per night
+    validator.py   the envelope and the 400 codes of Section 8.4
+    pipeline.py    the seven steps of Section 10.2, in order
+    evaluator.py   the rule engine: priority, the stop flag, strict operators
+    features.py    the built-in facts and the f.* features
+    keywords.py    the keyword table of Section 2
+    verdicts.py    ANALYST_VERDICT, holds, the confirmed-fraud payees
+    timeutil.py    Dhaka hours and minute arithmetic
+    compiler/
+      parser.py    the deterministic parser: English -> compiled rules
+      lexicon.py   the desk's words
+      links.py     a phrase of the text -> a keyword of the table
+      facade.py    the three compiler strategies and the cache
+  tests/
+    tests_*.py     the eight suites
+  run_tests.py     runs the eight suites, each in its own process
+  Dockerfile, Procfile, render.yaml, requirements*.txt
 ```
 
 Run everything:

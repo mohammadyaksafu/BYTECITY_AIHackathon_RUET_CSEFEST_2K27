@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.compiler.facade import (  # noqa: E402
     CompileError,
@@ -65,7 +65,7 @@ class FakeBackend(LlmBackend):
 
 def load_rulesets():
     night = json.loads(
-        (Path(__file__).resolve().parents[1] / "problem_set" / "Night_Watch_Night_0.json").read_text(
+        (Path(__file__).resolve().parents[2] / "problem_set" / "Night_Watch_Night_0.json").read_text(
             encoding="utf-8"
         )
     )

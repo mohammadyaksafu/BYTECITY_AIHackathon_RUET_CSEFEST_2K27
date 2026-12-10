@@ -78,6 +78,8 @@ app/
     lexicon.py   the desk's words
     links.py     a phrase of the text -> a keyword of the table
     facade.py    the three compiler strategies and the cache
+tests/         the eight suites (run via ../run_tests.py)
+run_tests.py   runs every suite, each in its own process
 ```
 
 ### The rule compiler

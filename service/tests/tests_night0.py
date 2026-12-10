@@ -21,7 +21,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import httpx  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
@@ -29,7 +29,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from app.main import app  # noqa: E402
 
 NIGHT_PATH = (
-    Path(__file__).resolve().parents[1] / "problem_set" / "Night_Watch_Night_0.json"
+    Path(__file__).resolve().parents[2] / "problem_set" / "Night_Watch_Night_0.json"
 )
 
 #: The fields that are graded. `explanation` is explicitly not scored, so it

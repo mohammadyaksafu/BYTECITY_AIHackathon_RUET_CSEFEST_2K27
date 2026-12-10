@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+TESTS = HERE / "tests"
 
 #: The suites, cheapest first.
 SUITES = [
@@ -35,7 +36,7 @@ def main() -> int:
         print(suite)
         print("=" * 60)
         result = subprocess.run(
-            [sys.executable, str(HERE / suite)],
+            [sys.executable, str(TESTS / suite)],
             cwd=str(HERE),
             check=False,
         )
