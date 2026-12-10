@@ -235,7 +235,15 @@ STOP_PHRASE = _re(
 )
 
 #: "keep checking the rest" -> stop is false.
-CONTINUE_PHRASE = _re(r"\bkeep\s+checking\s+the\s+rest\b|\bcontinue\s+checking\b")
+#:
+#: Like the stop phrase, the desk may introduce it with a lead-in that names
+#: the match ("whether or not it matches, keep checking the rest"). The lead-in
+#: belongs to the continue phrase, not to the condition.
+CONTINUE_PHRASE = _re(
+    r"\bwhether\s+or\s+not\s+it\s+matches\s*,?\s*keep\s+checking\s+the\s+rest\b"
+    r"|\bkeep\s+checking\s+the\s+rest\b"
+    r"|\bcontinue\s+checking\b"
+)
 
 # ---------------------------------------------------------------------------
 # Condition vocabulary

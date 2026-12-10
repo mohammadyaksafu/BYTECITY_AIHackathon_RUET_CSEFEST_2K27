@@ -154,6 +154,11 @@ def _money_out(
     if decision == "HOLD" and session.hold_capacity_used(hour) >= session.hold_capacity_per_hour:
         decision = "APPROVE"
         reason_codes = ["HOLD_CAPACITY_EXCEEDED"]
+    elif matched:
+        # When several matched rules share the final decision, list each of
+        # their reasons in evaluation order (Rule Language 9.11).
+        codes = [r for d, r in outcome["outcomes"] if d == decision and r and r != "NONE"]
+        reason_codes = codes or ["NONE"]
     else:
         reason_codes = [reason] if reason and reason != "NONE" else ["NONE"]
 

@@ -25,8 +25,15 @@ from dataclasses import dataclass
 from typing import Any
 
 from ..keywords import FEATURE_NAMES, is_known_fact
+from . import grammar
 from . import lexicon as lex
 from . import links
+
+#: Words that introduce a condition and may be left on the front of the
+#: condition part after the text is split ("If <condition>, then ...").
+_LEADING_INTRO = re.compile(
+    r"^(?:if|when|once|whenever|in\s+case)\b[\s,]*", re.IGNORECASE
+)
 
 
 class CompileError(Exception):
@@ -900,8 +907,15 @@ def compile_rule_text(rule_id: str, text: str) -> dict[str, Any]:
     condition_part, outcome_part, stop = split_text(text)
     outcome = parse_outcome(outcome_part, stop=stop)
 
-    parser = _Parser(condition_part)
-    when = parser.parse()
+    # The desk's canonical phrasing (bracketed groups, fixed phrases) is parsed
+    # exactly by the grammar module. Anything said more freely falls back to the
+    # tolerant pattern parser. The canonical form is tried first because it is
+    # unambiguous.
+    canonical = _LEADING_INTRO.sub("", condition_part).strip(" ,.;:")
+    try:
+        when = grammar.parse_condition(canonical)
+    except grammar.GrammarError:
+        when = _Parser(condition_part).parse()
 
     _validate_condition(when)
 
@@ -940,7 +954,9 @@ def _validate_condition(condition: Any, depth: int = 0) -> None:
     name = condition.get("fact")
     if not isinstance(name, str):
         raise CompileError("leaf has no fact")
-    if not is_known_fact(name):
+    # An `x.*` name is a fact the keyword table does not define. Rule Language
+    # 1.6 item 5 allows a rule to read one; it always evaluates as missing.
+    if not name.startswith("x.") and not is_known_fact(name):
         raise CompileError(f"unknown fact {name!r}")
     op = condition.get("op")
     if op not in {"eq", "neq", "gt", "gte", "lt", "lte", "in", "not_in", "contains_any", "is_missing"}:

@@ -135,10 +135,13 @@ def _add(name: str, **spec) -> None:
 # -- counts -----------------------------------------------------------------
 
 _add(
+    # "the number of different MFS agents who paid cash-outs from the same
+    # account in the 90 minutes up to and including this one": grouped by the
+    # account, counting distinct agents.
     "f.agents_90m",
     kind="distinct",
     types=("MFS_CASHOUT",),
-    key="agent_id",
+    key="account_id",
     window=90,
     current=True,
     value_field="agent_id",

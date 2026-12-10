@@ -185,6 +185,7 @@ def evaluate_ruleset(
       stop (whether the walk was halted by a stop rule), freeze (bool)
     """
     matched: list[str] = []
+    outcomes: list[tuple[str, str]] = []
     decision = None
     reason = "NONE"
     freeze = False
@@ -201,6 +202,7 @@ def evaluate_ruleset(
             then = rule.get("then", {})
             decision = then.get("decision")
             reason = then.get("reason", "NONE")
+            outcomes.append((decision, reason))
             if then.get("decision") == "DECLINE" and then.get("freeze"):
                 # Any matched DECLINE rule that freezes counts, not only the
                 # deciding one.
@@ -213,6 +215,10 @@ def evaluate_ruleset(
         "decision": decision,
         "reason": reason,
         "matched": matched,
+        # (decision, reason) for each matched rule, in evaluation order. When
+        # more than one non-stop rule matches with the same final decision, the
+        # response lists each of their reasons (Rule Language 9.11).
+        "outcomes": outcomes,
         "freeze": freeze,
         "stopped": stopped,
     }

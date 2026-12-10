@@ -257,7 +257,10 @@ def _candidate_events(
             continue
         if not _passes_extra(hist.event, spec.get("extra")):
             continue
-        candidates.append(hist)
+        # Candidates are always event dicts: the windowed features below only
+        # read fields, and the current event (appended by the caller) is a dict
+        # too, so the list must not mix dicts with HistoryEvent objects.
+        candidates.append(hist.event)
 
     return candidates, current_key
 
